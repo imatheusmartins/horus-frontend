@@ -1,0 +1,122 @@
+.auth {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(22rem, 0.9fr) 1.1fr;
+  background: var(--horus-surface);
+
+  &__brand {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem 3rem;
+    background:
+      radial-gradient(40rem 30rem at 100% 0%, rgba(37, 99, 235, 0.4), transparent 60%),
+      radial-gradient(30rem 24rem at 0% 100%, rgba(34, 211, 197, 0.22), transparent 60%),
+      var(--horus-navy);
+    color: #fff;
+  }
+
+  &__brandLogo {
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+
+    img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+  }
+
+  &__brandCopy {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    max-width: 26rem;
+
+    h2 {
+      margin: 0 0 1rem;
+      color: #fff;
+      font-size: clamp(1.75rem, 2.6vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+  }
+
+  &__watermark {
+    position: absolute;
+    right: -18%;
+    top: 14%;
+    width: 75%;
+    max-width: 30rem;
+    opacity: 0.14;
+    pointer-events: none;
+  }
+
+  &__brandFoot {
+    position: relative;
+    z-index: 1;
+    margin-top: 2.5rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.8rem;
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.5rem;
+  }
+
+  &__mobileLogo {
+    display: none;
+  }
+
+  &__form {
+    width: 100%;
+    max-width: 24rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .auth {
+    grid-template-columns: 1fr;
+    background: var(--horus-bg);
+
+    &__brand {
+      display: none;
+    }
+
+    &__panel {
+      justify-content: flex-start;
+      padding: 2.5rem 1rem;
+    }
+
+    &__mobileLogo {
+      display: block;
+      margin-bottom: 2rem;
+
+      img {
+        height: 36px;
+        width: auto;
+        display: block;
+      }
+    }
+
+    &__form {
+      padding: 2rem 1.5rem;
+      border: 1px solid var(--horus-border);
+      border-radius: 16px;
+      background: var(--horus-surface);
+      box-shadow: var(--horus-shadow-sm);
+    }
+  }
+}

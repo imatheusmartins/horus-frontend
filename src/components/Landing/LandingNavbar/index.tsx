@@ -1,71 +1,35 @@
-import {
-  AppBar,
-  Container,
-  Toolbar,
-  Box,
-  Typography,
-  Button,
-  ButtonBase,
-} from "@mui/material";
-import styles from "./styles.module.scss";
+import { Button } from "@mui/material";
 import { Link } from "@tanstack/react-router";
-import logoHorus from "@/assets/logo.png";
-
-function Logo() {
-  return (
-    <ButtonBase
-      component={Link}
-      to="/"
-      disableRipple
-      className={styles.landingNavBar__logoBtnBase}
-    >
-      <Box
-        component="img"
-        src={logoHorus}
-        alt=""
-        className={styles.landingNavBar__logoImg}
-      />
-      <Typography noWrap className={styles.landingNavBar__logoName}>
-        HÓRUS
-      </Typography>
-    </ButtonBase>
-  );
-}
+import logoHorus from "@/assets/brand/horus-logo-sem-slogan-branca.svg";
+import styles from "./styles.module.scss";
 
 export default function LandingNavBar() {
   return (
-    <AppBar
-      position="absolute"
-      color="transparent"
-      elevation={0} // evita sombra residual
-      enableColorOnDark
-      className={styles.landingNavBar__appBar}
-      sx={{ backgroundImage: "none" }} // MUI v5 adiciona gradiente em AppBars escuros
-    >
-      <Container maxWidth={false} className={styles.landingNavBar__container}>
-        <Toolbar disableGutters className={styles.landingNavBar__toolBar}>
-          <Logo />
+    <header className={styles.navbar}>
+      <div className={styles.navbar__inner}>
+        <Link to="/" className={styles.navbar__logo} aria-label="Hórus, página inicial">
+          <img src={logoHorus} alt="Hórus" />
+        </Link>
 
-          <Box className={styles.landingNavBar__actions}>
-            <Button
-              component={Link}
-              to="/login"
-              variant="text"
-              className={styles.landingNavBar__loginButton}
-            >
-              Entrar
-            </Button>
-            <Button
-              component={Link}
-              to="/register"
-              variant="outlined"
-              className={styles.landingNavBar__signupButton}
-            >
-              Cadastrar
-            </Button>
-          </Box>
-        </Toolbar>
-      </Container>
-    </AppBar>
+        <nav className={styles.navbar__links} aria-label="Seções">
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#classificacao">Classificação</a>
+        </nav>
+
+        <div className={styles.navbar__actions}>
+          <Button component={Link} to="/login" className={styles.navbar__login}>
+            Entrar
+          </Button>
+          <Button
+            component={Link}
+            to="/register"
+            variant="contained"
+            className={styles.navbar__signup}
+          >
+            Criar conta
+          </Button>
+        </div>
+      </div>
+    </header>
   );
 }

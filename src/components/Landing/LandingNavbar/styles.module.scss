@@ -1,148 +1,105 @@
-// AppBar
-.landingNavBar__appBar {
-  box-shadow: none !important;
-  z-index: 100;
-  width: 100%;
+.navbar {
+  position: absolute;
   top: 0;
-  padding-top: 1.5rem;
   left: 0;
-}
+  right: 0;
+  z-index: 10;
 
-// Container
-.landingNavBar__container {
-  background-color: transparent;
-  width: 100% !important;
-  max-width: 100% !important;
-  padding-left: 2rem !important;
-  padding-right: 2rem !important;
-}
-
-// Toolbar
-.landingNavBar__toolBar {
-  display: flex;
-  justify-content: space-between;
-}
-
-// Logo link wrapper
-.landingNavBar__logoLink {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  color: inherit;
-}
-
-// Logo ButtonBase
-.landingNavBar__logoBtnBase {
-  border-radius: 4px;
-  padding: 0.125rem;
-  display: flex !important;
-  align-items: center !important;
-  gap: 0.5rem;
-  transition: opacity 0.2s;
-
-  &:hover {
-    opacity: 0.8;
-  }
-}
-
-// Logo image
-.landingNavBar__logoImg {
-  height: 40px;
-  width: auto;
-  display: block;
-
-  @media (min-width: 900px) {
-    height: 50px;
-  }
-}
-
-// Logo name
-.landingNavBar__logoName {
-  color: white;
-  letter-spacing: 0.1rem;
-  text-decoration: none;
-  text-transform: uppercase;
-  font-weight: bolder !important;
-}
-
-// Actions
-.landingNavBar__actions {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-
-// Login button
-.landingNavBar__loginButton {
-  font-size: 0.7rem !important;
-  color: white !important;
-  font-family: sans-serif;
-  font-weight: 500 !important;
-  text-transform: uppercase !important;
-  text-decoration: none !important;
-  transition: all 0.2s ease !important;
-  padding: 0.5rem 1rem !important;
-
-  &:hover {
-    text-decoration: underline !important;
-  }
-}
-
-// Sign-up button
-.landingNavBar__signupButton {
-  width: auto !important;
-  height: auto !important;
-  font-size: 0.7rem !important;
-  font-weight: bolder !important;
-  text-transform: uppercase !important;
-  color: white !important;
-  border: 1px solid white !important;
-  padding: 0.5rem 2.5rem !important;
-  border-radius: 4px !important;
-  transition: background-color 0.2s ease !important;
-  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2) !important;
-
-  &:hover {
-    background-color: var(--hover-landing-button) !important;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3) !important;
-    color: white !important;
-  }
-}
-
-@media (max-width: 600px) {
-  .landingNavBar__appBar {
-    padding-top: 0.75rem;
-  }
-
-  .landingNavBar__container {
-    padding-left: 1rem !important;
-    padding-right: 1rem !important;
-  }
-
-  .landingNavBar__toolBar {
+  &__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem;
+    display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 2rem;
   }
 
-  .landingNavBar__logoImg {
-    height: 34px;
+  &__logo {
+    display: flex;
+    align-items: center;
+    border-radius: 8px;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.85;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--horus-cyan);
+      outline-offset: 4px;
+    }
+
+    img {
+      height: 34px;
+      width: auto;
+      display: block;
+    }
   }
 
-  .landingNavBar__logoName {
-    font-size: 0.9rem !important;
+  &__links {
+    display: flex;
+    gap: 1.75rem;
+    margin-right: auto;
+
+    a {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: #fff;
+      }
+    }
   }
 
-  .landingNavBar__actions {
+  &__actions {
+    display: flex;
+    align-items: center;
     gap: 0.5rem;
+    margin-left: auto;
   }
 
-  .landingNavBar__loginButton {
-    min-width: auto !important;
-    padding: 0.45rem 0.25rem !important;
+  &__login {
+    color: #fff !important;
+
+    &:hover {
+      background-color: var(--hover-landing-button) !important;
+    }
   }
 
-  .landingNavBar__signupButton {
-    min-width: auto !important;
-    padding: 0.45rem 0.9rem !important;
+  &__signup {
+    background: #fff !important;
+    color: var(--horus-navy) !important;
+
+    &:hover {
+      background: var(--horus-cream) !important;
+      box-shadow: 0 8px 24px -8px rgba(34, 211, 197, 0.6) !important;
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .navbar {
+    &__inner {
+      padding: 1rem;
+      gap: 0.75rem;
+    }
+
+    &__links {
+      display: none;
+    }
+
+    &__logo img {
+      height: 28px;
+    }
+
+    &__login,
+    &__signup {
+      min-width: 0 !important;
+      padding-inline: 0.85rem !important;
+      font-size: 0.85rem !important;
+    }
   }
 }

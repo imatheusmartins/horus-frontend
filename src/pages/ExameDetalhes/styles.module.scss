@@ -1,6 +1,6 @@
 .exameDetalhesPage {
   width: 100%;
-  color: #1f2937;
+  color: var(--horus-text);
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -16,8 +16,9 @@
   &__title {
     margin: 0;
     color: var(--horus-blue);
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     line-height: 1.2;
   }
 
@@ -26,14 +27,14 @@
   &__imagePanel p,
   &__panel p,
   &__row p {
-    color: #5f6b7a;
+    color: var(--horus-muted);
   }
 
   &__summary,
   &__imagePanel,
   &__panel {
     padding: 1.5rem;
-    border-radius: 8px !important;
+    border-radius: var(--horus-radius) !important;
     box-shadow: none !important;
   }
 
@@ -49,8 +50,8 @@
   &__highlight {
     min-width: 12rem;
     padding: 1rem;
-    border: 1px solid #d7dde7;
-    border-radius: 8px;
+    border: 1px solid var(--horus-border);
+    border-radius: var(--horus-radius);
     text-align: right;
 
     strong {
@@ -87,9 +88,9 @@
       width: 100%;
       max-height: 28rem;
       object-fit: contain;
-      border: 1px solid #d7dde7;
-      border-radius: 8px;
-      background: #f8fafc;
+      border: 1px solid var(--horus-border);
+      border-radius: var(--horus-radius);
+      background: var(--horus-surface-alt);
     }
   }
 
@@ -103,8 +104,8 @@
     display: grid;
     gap: 0.65rem;
     padding: 1rem;
-    border: 1px solid #d7dde7;
-    border-radius: 8px;
+    border: 1px solid var(--horus-border);
+    border-radius: var(--horus-radius);
   }
 }
 

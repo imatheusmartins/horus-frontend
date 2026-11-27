@@ -1,8 +1,8 @@
 .dashboardLayout {
   min-height: 100vh;
   width: 100%;
-  background: #f6f8fb;
-  color: #1f2937;
+  background: var(--horus-bg);
+  color: var(--horus-text);
   text-align: left;
 
   &__content {
@@ -10,7 +10,7 @@
     margin-left: 15rem;
     width: calc(100% - 15rem);
     max-width: calc(100% - 15rem);
-    padding: 2rem;
+    padding: 2.25rem 2.5rem 3rem;
     box-sizing: border-box;
     overflow-x: hidden;
   }
@@ -22,7 +22,7 @@
       margin-left: 0;
       width: 100%;
       max-width: 100%;
-      padding: 5.5rem 1rem 1.25rem;
+      padding: 5.25rem 1rem 2rem;
     }
   }
 }

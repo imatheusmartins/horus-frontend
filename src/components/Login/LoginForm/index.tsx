@@ -2,24 +2,17 @@ import {
   Alert,
   Box,
   Button,
-  Divider,
-  FormControl,
   IconButton,
   InputAdornment,
-  InputLabel,
-  OutlinedInput,
-  Typography,
+  TextField,
 } from "@mui/material";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { Eye, EyeOff, User } from "lucide-react";
-import logoHorus from "@/assets/horus-logo.png";
+import { Eye, EyeOff, Mail } from "lucide-react";
 import { HttpErrorApi, HttpStatusCode } from "@/infra/HttpErrorApi";
 import { login } from "@/service/User";
-import styles from "./styles.module.scss";
+import styles from "@/components/Auth/authForm.module.scss";
 
-const FIELD_HEIGHT = "2.5rem";
-const LABEL_FONT_SIZE = 14;
 const INVALID_CREDENTIALS_MESSAGE = "E-mail ou senha inválidos";
 
 const FormLogin = () => {
@@ -65,124 +58,84 @@ const FormLogin = () => {
   };
 
   return (
-    <Box
-      component="form"
-      className={styles.loginForm}
-      onSubmit={handleSubmit}
-    >
-      <Box
-        component="img"
-        src={logoHorus}
-        alt="Horus logo"
-        className={styles.loginForm__logoImg}
-      />
+    <Box component="form" className={styles.form} onSubmit={handleSubmit}>
+      <div className={styles.header}>
+        <h1>Bem-vindo de volta</h1>
+        <p>Entre com sua conta para acessar seus pacientes e exames.</p>
+      </div>
 
-      <Typography
-        sx={{
-          color: "var(--horus-blue)",
-          fontWeight: "bold",
-          margin: ".1rem auto",
-        }}
-      >
-        Bem-vindo de volta!
-      </Typography>
-      <Typography
-        sx={{
-          color: "var(--horus-blue)",
-          fontSize: ".8rem",
-          margin: ".1rem auto 1.5rem",
-        }}
-      >
-        Conectando conhecimento clínico e precisão de IA na saúde da retina.
-      </Typography>
+      <div className={styles.fields}>
+        <TextField
+          id="login-email"
+          label="E-mail"
+          type="email"
+          autoComplete="email"
+          required
+          fullWidth
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          slotProps={{
+            input: {
+              endAdornment: (
+                <InputAdornment position="end">
+                  <span className={styles.adornmentIcon}>
+                    <Mail size={18} />
+                  </span>
+                </InputAdornment>
+              ),
+            },
+          }}
+        />
 
-      <Box className={styles.loginForm__fields}>
-        <FormControl fullWidth variant="outlined" required>
-          <InputLabel sx={{ fontSize: LABEL_FONT_SIZE }} htmlFor="login-email">
-            E-mail
-          </InputLabel>
-          <OutlinedInput
-            id="login-email"
-            label="E-mail"
-            type="email"
-            sx={{ height: FIELD_HEIGHT }}
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            endAdornment={
-              <InputAdornment position="end">
-                <IconButton edge="end">
-                  <User size={18} />
-                </IconButton>
-              </InputAdornment>
-            }
-          />
-        </FormControl>
-
-        <FormControl fullWidth variant="outlined" required>
-          <InputLabel
-            sx={{ fontSize: LABEL_FONT_SIZE }}
-            htmlFor="login-password"
-          >
-            Senha
-          </InputLabel>
-          <OutlinedInput
-            id="login-password"
-            label="Senha"
-            type={showPassword ? "text" : "password"}
-            sx={{ height: FIELD_HEIGHT }}
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            endAdornment={
-              <InputAdornment position="end">
-                <IconButton
-                  aria-label={showPassword ? "Ocultar senha" : "Exibir senha"}
-                  onClick={handleTogglePassword}
-                  onMouseDown={preventMouseDefault}
-                  onMouseUp={preventMouseDefault}
-                  edge="end"
-                >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                </IconButton>
-              </InputAdornment>
-            }
-          />
-        </FormControl>
-      </Box>
+        <TextField
+          id="login-password"
+          label="Senha"
+          type={showPassword ? "text" : "password"}
+          autoComplete="current-password"
+          required
+          fullWidth
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          slotProps={{
+            input: {
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton
+                    aria-label={showPassword ? "Ocultar senha" : "Exibir senha"}
+                    onClick={handleTogglePassword}
+                    onMouseDown={preventMouseDefault}
+                    onMouseUp={preventMouseDefault}
+                    edge="end"
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </IconButton>
+                </InputAdornment>
+              ),
+            },
+          }}
+        />
+      </div>
 
       {errorMessage ? (
-        <Alert severity="error" sx={{ mt: 1.5 }}>
+        <Alert severity="error" className={styles.alert}>
           {errorMessage}
         </Alert>
       ) : null}
 
       <Button
-        component={Link}
-        to="/forgot-password"
-        variant="text"
-        className={styles.loginForm__forgotPassword}
+        type="submit"
+        variant="contained"
+        size="large"
+        fullWidth
+        className={styles.submit}
+        disabled={isSubmitting}
       >
-        Esqueceu a senha?
+        {isSubmitting ? "Entrando..." : "Entrar"}
       </Button>
 
-      <Box className={styles.loginForm__actions}>
-        <Button
-          type="submit"
-          variant="contained"
-          className={styles.loginForm__loginButton}
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? "Entrando..." : "Login"}
-        </Button>
-        <Divider sx={{ fontSize: 12 }}>OU</Divider>
-        <Button
-          component={Link}
-          to="/register"
-          variant="outlined"
-          className={styles.loginForm__registerButton}
-        >
-          Cadastrar
-        </Button>
-      </Box>
+      <p className={styles.switch}>
+        Ainda não tem conta? <Link to="/register">Cadastre-se</Link>
+      </p>
     </Box>
   );
 };

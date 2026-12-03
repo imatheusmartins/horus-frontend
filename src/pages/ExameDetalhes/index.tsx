@@ -91,7 +91,6 @@ export default function ExameDetalhesPage({ exameId }: ExameDetalhesPageProps) {
   }, [exameId]);
 
   const originalUrl = resolveImageUrl(exame?.urlImagemOriginal);
-  const annotatedUrl = resolveImageUrl(exame?.urlImagemAnotada);
   const predictions = exame?.analiseIA?.predictions ?? [];
   const topPrediction = exame?.analiseIA?.top_prediction;
   const topDescription = getPredictionDescription(
@@ -161,15 +160,6 @@ export default function ExameDetalhesPage({ exameId }: ExameDetalhesPageProps) {
                   <Box component="img" src={originalUrl} alt="Imagem original do exame" />
                 ) : (
                   <Typography>Imagem original não disponível.</Typography>
-                )}
-              </Paper>
-
-              <Paper className={styles.exameDetalhesPage__imagePanel}>
-                <Typography component="h2">Imagem anotada</Typography>
-                {annotatedUrl ? (
-                  <Box component="img" src={annotatedUrl} alt="Imagem anotada pela IA" />
-                ) : (
-                  <Typography>Imagem anotada não disponível.</Typography>
                 )}
               </Paper>
             </Box>
